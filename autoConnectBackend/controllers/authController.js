@@ -39,7 +39,7 @@ exports.postSignup = async (req, res, next) => {
   try{
     const {name, number, role, email} = req.body;
 
-    const existingUser = await User.find({number});
+    const existingUser = await User.findOne({email});
 
     if(existingUser){
       return res.status(400).json({
@@ -53,6 +53,8 @@ exports.postSignup = async (req, res, next) => {
       role, 
       email
     });
+
+    await user.save();
 
     res.status(201).json({message : "Registration Successful"});
   }

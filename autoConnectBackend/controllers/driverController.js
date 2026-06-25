@@ -1,6 +1,6 @@
 const User = require('../models/user');
 
-exports.getDriverDashbard = async (req, res, next) => {
+exports.getDriverDashboard = async (req, res, next) => {
   try{
     const {id} = req.params;
 

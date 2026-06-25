@@ -2,9 +2,9 @@ const User = require('../models/user');
 
 exports.getProfile = async (req, res, next) => {
   try {
-    const id = req.params;
+    // const {id} = req.params;
 
-    const user = await User.findById(id);
+    const user = await User.findById(req.params.id);
 
     if(!user){
       return res.status(404).json({
@@ -42,6 +42,8 @@ exports.updateProfile = async (req, res, next) => {
         message : "User Not Exists"
       });
     }
+
+    await user.save();
 
     res.status(200).json({
       success : true,

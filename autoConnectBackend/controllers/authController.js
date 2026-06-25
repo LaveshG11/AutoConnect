@@ -1,14 +1,28 @@
 const User = require('../models/user');
+const jwt = require('jsonwebtoken');
 
 exports.postLogin = async (req, res, next) => {
   try{
-    const {name, number} = req.body;
+    const {name, email} = req.body;
 
-    const user = await User.findOne({number});
+    const user = await User.findOne({email});
 
     if(!user){
-      return res.status(404).json({message : 'User not found'});
+      return res.status(404).json({
+        message : 'User not found'
+      });
     }
+
+    const token = jwt.sign(
+      {
+        userId: user._id,
+        role: user.role
+      },
+      process.env.JWT_SECRET,
+      {
+        expiresIn: '7d'
+      }
+    );
 
     res.status(200).json({
       message : 'Login Successful',

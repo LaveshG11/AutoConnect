@@ -56,23 +56,23 @@ export interface AutoListing {
 }
 
 const INITIAL_AUTOS: AutoListing[] = [
-  // { id: "a1", driverName: "Rajesh Kumar", driverRating: 4.8, from: "MG Road", to: "Indiranagar", availableSeats: 2, totalSeats: 3, fare: 40, eta: "5 min", bookingStatus: "none" },
-  // { id: "a2", driverName: "Priya Sharma", driverRating: 4.9, from: "Koramangala", to: "HSR Layout", availableSeats: 1, totalSeats: 3, fare: 35, eta: "8 min", bookingStatus: "none" },
-  // { id: "a3", driverName: "Amit Patel", driverRating: 4.7, from: "Whitefield", to: "Electronic City", availableSeats: 3, totalSeats: 3, fare: 50, eta: "3 min", bookingStatus: "none" },
-  // { id: "a4", driverName: "Meena Devi", driverRating: 4.6, from: "Jayanagar", to: "BTM Layout", availableSeats: 0, totalSeats: 3, fare: 30, eta: "2 min", bookingStatus: "none" },
+  { id: "a1", driverName: "Rajesh Kumar", driverRating: 4.8, from: "MG Road", to: "Indiranagar", availableSeats: 2, totalSeats: 3, fare: 40, eta: "5 min", bookingStatus: "none" },
+  { id: "a2", driverName: "Priya Sharma", driverRating: 4.9, from: "Koramangala", to: "HSR Layout", availableSeats: 1, totalSeats: 3, fare: 35, eta: "8 min", bookingStatus: "none" },
+  { id: "a3", driverName: "Amit Patel", driverRating: 4.7, from: "Whitefield", to: "Electronic City", availableSeats: 3, totalSeats: 3, fare: 50, eta: "3 min", bookingStatus: "none" },
+  { id: "a4", driverName: "Meena Devi", driverRating: 4.6, from: "Jayanagar", to: "BTM Layout", availableSeats: 0, totalSeats: 3, fare: 30, eta: "2 min", bookingStatus: "none" },
 ];
 
 const INITIAL_REQUESTS: BookingRequest[] = [
-  // { id: "r1", passengerName: "Sunita", passengerRating: 4.7, from: "Koramangala 5th Block", to: "Indiranagar", seatsNeeded: 1, timeAgo: "2 min ago", status: "pending", routeMatch: true },
-  // { id: "r2", passengerName: "Vikram", passengerRating: 4.5, from: "HSR Layout", to: "Electronic City", seatsNeeded: 2, timeAgo: "5 min ago", status: "pending", routeMatch: false },
-  // { id: "r3", passengerName: "Ananya", passengerRating: 4.9, from: "MG Road", to: "Indiranagar", seatsNeeded: 1, timeAgo: "7 min ago", status: "pending", routeMatch: true },
+  { id: "r1", passengerName: "Sunita", passengerRating: 4.7, from: "Koramangala 5th Block", to: "Indiranagar", seatsNeeded: 1, timeAgo: "2 min ago", status: "pending", routeMatch: true },
+  { id: "r2", passengerName: "Vikram", passengerRating: 4.5, from: "HSR Layout", to: "Electronic City", seatsNeeded: 2, timeAgo: "5 min ago", status: "pending", routeMatch: false },
+  { id: "r3", passengerName: "Ananya", passengerRating: 4.9, from: "MG Road", to: "Indiranagar", seatsNeeded: 1, timeAgo: "7 min ago", status: "pending", routeMatch: true },
 ];
 
 const INITIAL_RIDE_HISTORY: RideHistoryItem[] = [
-  // { id: "h1", date: "Today, 9:15 AM", from: "Koramangala", to: "Indiranagar", fare: 40, otherPartyName: "Rajesh Kumar", myRating: 5, role: "passenger", status: "completed" },
-  // { id: "h2", date: "Yesterday, 6:30 PM", from: "MG Road", to: "Jayanagar", fare: 55, otherPartyName: "Meena Devi", myRating: 4, role: "passenger", status: "completed" },
-  // { id: "h3", date: "Mon, 8:00 AM", from: "BTM Layout", to: "Whitefield", fare: 80, otherPartyName: "Priya Sharma", myRating: 5, role: "passenger", status: "completed" },
-  // { id: "h4", date: "Sun, 5:45 PM", from: "Electronic City", to: "HSR Layout", fare: 45, otherPartyName: "Amit Patel", myRating: 3, role: "passenger", status: "rejected", rejectionReason: "Not going to that area" },
+  { id: "h1", date: "Today, 9:15 AM", from: "Koramangala", to: "Indiranagar", fare: 40, otherPartyName: "Rajesh Kumar", myRating: 5, role: "passenger", status: "completed" },
+  { id: "h2", date: "Yesterday, 6:30 PM", from: "MG Road", to: "Jayanagar", fare: 55, otherPartyName: "Meena Devi", myRating: 4, role: "passenger", status: "completed" },
+  { id: "h3", date: "Mon, 8:00 AM", from: "BTM Layout", to: "Whitefield", fare: 80, otherPartyName: "Priya Sharma", myRating: 5, role: "passenger", status: "completed" },
+  { id: "h4", date: "Sun, 5:45 PM", from: "Electronic City", to: "HSR Layout", fare: 45, otherPartyName: "Amit Patel", myRating: 3, role: "passenger", status: "rejected", rejectionReason: "Not going to that area" },
 ];
 
 export default function App() {

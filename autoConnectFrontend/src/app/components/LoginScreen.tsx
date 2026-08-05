@@ -1,16 +1,17 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { Car, ArrowRight, User, Phone, Shield } from "lucide-react";
-import type { UserRole } from "../App";
+import { useAuth } from "../context/AuthContext";
+import type { UserRole } from "../../types";
 
-interface Props {
-  onLogin: (name: string, phone: string, role: UserRole) => void;
-}
-
-export function LoginScreen({ onLogin }: Props) {
+export function LoginScreen() {
   const [role, setRole] = useState<UserRole>("passenger");
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [errors, setErrors] = useState<{ name?: string; phone?: string }>({});
+  const [formError, setFormError] = useState<string | null>(null);
+  const { signIn, loading } = useAuth();
+  const navigate = useNavigate();
 
   const validate = () => {
     const e: { name?: string; phone?: string } = {};
@@ -21,8 +22,19 @@ export function LoginScreen({ onLogin }: Props) {
     return Object.keys(e).length === 0;
   };
 
-  const handleSubmit = () => {
-    if (validate()) onLogin(name.trim(), phone.trim(), role);
+  const handleSubmit = async () => {
+
+    if (!validate()) return;
+    setFormError(null);
+
+    try {
+      const user = await signIn({ number: phone.trim() });
+      navigate(`/${user.role}`);
+    } catch (err) {
+      const message = err instanceof Error ? err.message : "Login failed";
+      setFormError(message);
+    }
+
   };
 
   const accentColor = role === "passenger" ? "#f59e0b" : "#0d9488";
@@ -115,15 +127,33 @@ export function LoginScreen({ onLogin }: Props) {
             <p className="text-xs text-amber-800">Only your name is shared with others. Phone stays private.</p>
           </div>
 
+          {formError && (
+            <div className="mb-4 rounded-2xl bg-red-50 border border-red-200 px-4 py-3 text-sm text-red-700">
+              {formError}
+            </div>
+          )}
+
           {/* Submit */}
           <button
             onClick={handleSubmit}
-            className="w-full py-4 rounded-2xl text-white text-base flex items-center justify-center gap-2 transition-all active:scale-95"
+            disabled={loading}
+            className="w-full py-4 rounded-2xl text-white text-base flex items-center justify-center gap-2 transition-all active:scale-95 disabled:cursor-not-allowed disabled:opacity-70"
             style={{ fontWeight: 700, background: gradientBg, boxShadow: `0 8px 24px ${accentShadow}` }}
           >
-            Continue as {role === "passenger" ? "Passenger" : "Driver"}
+            {loading ? "Signing in..." : `Continue as ${role === "passenger" ? "Passenger" : "Driver"}`}
             <ArrowRight className="w-5 h-5" />
           </button>
+
+          <div className="mt-5 text-center text-sm text-stone-500">
+            Don&apos;t have an account?{' '}
+            <button
+              type="button"
+              onClick={() => navigate("/signup")}
+              className="font-semibold text-indigo-600 hover:text-indigo-700"
+            >
+              Sign up
+            </button>
+          </div>
         </div>
 
         <p className="text-center mt-5 text-xs text-stone-400">
